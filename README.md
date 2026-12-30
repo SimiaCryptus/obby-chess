@@ -1,48 +1,29 @@
-# roblox-game-test
+# Obby Chess
 
-Lean Roblox game repository configured for Google Antigravity + Rokit + Rojo + Luau LSP + Selene + StyLua + Lune.
+Classical chess paired with live Roblox obstacle-course duels, built in strict vanilla Luau (`--!strict`). Plan openings and tactics on a full 3D chessboard—and whenever one piece attempts to capture another, both players compete on a class-chosen obby to decide who keeps the square.
 
-## Toolchain
+- **Player Guide:** [`COGNOTIK.md`](./COGNOTIK.md)
+- **Repo & Toolchain Guide:** [`TOOLCHAIN.md`](./TOOLCHAIN.md) *(setup, `rojo serve`, Lune tests, `.rbxl` builds, and releasing)*
+- **Latest `.rbxl` Release:** [GitHub Releases](https://github.com/SimiaCryptus/obby-chess/releases)
 
-All CLI tools are pinned in [`rokit.toml`](./rokit.toml). Install or sync them with:
+## Highlights
 
-```powershell
+- **Class-Based Capture Obbies:** The attacking piece class selects the obstacle course type, rewarding pieces whose stats excel on that arena.
+- **Mirror-Match Debuffs:** When a piece attacks an identical piece type, a random debuff is applied to the defending player.
+- **Tunable Difficulty & Handicaps:** Agree on per-player obby handicaps so friends of different chess or platforming skill levels can play balanced matches.
+- **Built-In Chess Assistants:** Optional move advisors warn about threats and recommend strong chess moves directly from the board view.
+- **Headless Chess & Duel Logic (`src/shared/`, `tests/run.luau`):** Strict Luau chess rules, dense piece serialization, and Lune unit tests.
+
+## Concept Notes
+
+- [`idea.md`](./idea.md) — Original Obby Chess game concept
+
+## Quick Start
+
+```bash
 rokit install
+./validate.sh
+rojo serve
 ```
 
-Included tools:
-- **Rojo** — builds `.rbxl` places and syncs files with Roblox Studio (`rojo serve`)
-- **Luau LSP** — strict Luau type checking (`luau-lsp analyze`)
-- **Selene** — Roblox-aware static analysis
-- **StyLua** — consistent Luau formatting
-- **Lune** — standalone Luau runtime for fast local unit tests
-- **Wally** — optional package manager (kept unused until external dependencies are needed)
-
-## Standard Commands
-
-| Script | Purpose |
-| ------ | ------- |
-| `.\scripts\check.ps1` | Run StyLua format check, Selene lint, Rojo sourcemap, and Luau LSP type check (pass `-DownloadTypes` once to fetch Roblox type definitions, or `-Fix` to auto-format) |
-| `.\scripts\test.ps1` | Run standalone Luau unit tests via Lune |
-| `.\scripts\build.ps1` | Generate `sourcemap.json` and build `build/game.rbxl` |
-| `.\scripts\publish.ps1 -ConfirmPublish` | Build and upload to Roblox Open Cloud (requires explicit confirmation and Open Cloud env vars) |
-| `rojo serve` | Live-sync `src/` into Roblox Studio for visual editing and playtesting |
-
-## Repository Layout
-
-```text
-.
-├── .agent/                 # Antigravity project skills
-├── AGENTS.md               # Always-on Antigravity project rules
-├── src/
-│   ├── client/             # StarterPlayerScripts (LocalScripts)
-│   ├── server/             # ServerScriptService (Server Scripts)
-│   └── shared/             # ReplicatedStorage.Shared (pure ModuleScripts)
-├── tests/                  # Lune unit tests
-├── scripts/                # Stable automation entry points
-├── default.project.json    # Rojo project mapping
-├── rokit.toml              # Pinned Roblox CLI toolchain
-├── stylua.toml             # StyLua formatting rules
-├── selene.toml             # Selene linter config
-└── .luaurc                 # Luau strict mode config
-```
+See [`TOOLCHAIN.md`](./TOOLCHAIN.md) for full Windows/Linux/macOS instructions, CI details, and Open Cloud publishing.
