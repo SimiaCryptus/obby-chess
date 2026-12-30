@@ -1,0 +1,15 @@
+{
+  "id": "obby-chess",
+  "title": "Obby Chess",
+  "description": "Play classical chess with a twist: every piece capture triggers a live obstacle-course duel tailored to the attacking piece's stats, with optional move advisors and handicaps.",
+  "tags": ["Board & Strategy", "Obby & Physics", "Multiplayer"],
+  "category": "roblox-game",
+  "status": "playable",
+  "players": "1–2",
+  "readme": "COGNOTIK.md",
+  "author": "SimiaCryptus",
+  "order": 8,
+  "section": "games",
+  "icon": "OC",
+  "launchLabel": "Explore Obby Chess"
+}
